@@ -1,0 +1,19 @@
+---
+import '../styles/BackToTop.css';
+---
+
+<button
+  id="back-to-top"
+  class="back-to-top"
+  type="button"
+  aria-label="Nach oben scrollen"
+  title="Nach oben"
+>
+  <span aria-hidden="true">↑</span>
+</button>
+
+<script>
+  import { initBackToTop } from '../scripts/backToTop';
+
+  initBackToTop();
+</script>
