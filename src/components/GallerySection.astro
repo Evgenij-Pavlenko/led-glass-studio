@@ -1,0 +1,25 @@
+---
+interface Photo {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  title: string;
+  photos: Photo[];
+}
+
+const { title, photos } = Astro.props;
+---
+
+<section class="gallery-section">
+  <h2>{title}</h2>
+
+  <div class="gallery-grid">
+    {photos.map((photo, index) => (
+      <button class="gallery-item" type="button" data-index={index}>
+        <img src={photo.src} alt={photo.alt} loading="lazy" />
+      </button>
+    ))}
+  </div>
+</section>

@@ -14,11 +14,12 @@
   mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
 }
 
-/* Мобільна версія */
+/* ===== Мобільна версія ===== */
+
 @media (max-width: 768px) {
   .hero {
     height: 180px;
-    margin-top: 56px;
+    margin-top: 0;
 
     background-image: url('/images/banner-matrix1920.jpg');
     background-size: contain;

@@ -1,0 +1,71 @@
+---
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import BackToTop from '../components/BackToTop.astro';
+import GallerySection from '../components/GallerySection.astro';
+
+import '../styles/global.css';
+import '../styles/Gallery.css';
+
+const projects = [
+  { title: 'Synagoge Berlin', folder: 'synagoge-berlin' },
+  { title: 'FAYNA Berlin', folder: 'fayna-berlin' },
+  { title: 'Potsdam / Germany', folder: 'potsdam-germany' },
+  { title: 'MATRIX', folder: 'matrix' },
+  { title: 'PUSH-UA', folder: 'push-ua' },
+  { title: 'Kinder-Workshop', folder: 'kinder-workshop' },
+  { title: 'Boombox', folder: 'boombox' },
+  { title: 'Bathroom', folder: 'bathroom' },
+];
+
+const imageFiles = Object.keys(
+  import.meta.glob('/public/images/projects/**/*.{jpg,jpeg,png,webp, avif}'),
+);
+
+const galleryProjects = projects.map((project) => {
+  const prefix = `/public/images/projects/${project.folder}/`;
+
+  const photos = imageFiles
+    .filter((file) => file.startsWith(prefix))
+    .sort()
+    .map((file) => ({
+      src: file.replace('/public', ''),
+      alt: project.title,
+    }));
+
+  return {
+    ...project,
+    photos,
+    count: photos.length,
+  };
+});
+---
+
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galerie | LED-GLASS Studio</title>
+  </head>
+
+  <body>
+    <Header />
+    <Hero />
+
+    <main class="gallery-page">
+      <div class="gallery-heading">
+        <h1>Galerie</h1>
+        <p>Entdecke meine handgravierten LED-Kunstwerke</p>
+      </div>
+
+      {galleryProjects.map((project) => (
+        <GallerySection
+          title={`${project.title} — ${project.count} Fotos`}
+          photos={project.photos}
+        />
+      ))}
+    </main>
+
+    <BackToTop />
+  </body>
+</html>

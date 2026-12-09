@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import ProjectShowcase from '../components/ProjectShowcase.astro';
 import BackToTop from '../components/BackToTop.astro';
+import GallerySection from '../components/GallerySection.astro';
 
 const title = 'LED-GLASS Studio';
 ---
@@ -40,6 +41,13 @@ const title = 'LED-GLASS Studio';
       </section>
       <ProjectShowcase />
       <BackToTop />
+      <GallerySection
+        title="LED-GLASS Galerie"
+        photos={[
+          { src: '/images/fayna-berlin/cover.jpg', alt: 'FAYNA Berlin' },
+          { src: '/images/potsdam-germany/cover.jpg', alt: 'Potsdam Deutschland' },
+        ]}
+      />
     </main>
   </body>
 </html>

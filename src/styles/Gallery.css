@@ -1,0 +1,98 @@
+/* ===== СТОРІНКА ГАЛЕРЕЇ ===== */
+
+.gallery-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 24px 60px;
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+
+.gallery-heading {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.gallery-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gallery-heading h1::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin: 16px auto 36px;
+  background: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
+}
+
+.gallery-heading p {
+  margin: 0;
+  color: #aaa;
+  font-size: 1rem;
+}
+
+/* ===== СЕКЦІЇ ПРОЄКТІВ ===== */
+
+.gallery-section {
+  width: 100%;
+  margin: 3rem auto;
+}
+
+/* ===== СІТКА ФОТОГРАФІЙ ===== */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gallery-item {
+  aspect-ratio: 4 / 5;
+  padding: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #181818;
+  border: 1px solid #333;
+  border-radius: 8px;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ===== ВЕЛИКІ ЕКРАНИ ===== */
+
+@media (min-width: 1600px) {
+  .gallery-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+/* ===== МОБІЛЬНА ВЕРСІЯ ===== */
+
+@media (max-width: 600px) {
+  .gallery-page {
+    padding: 32px 12px 40px;
+  }
+
+  .gallery-heading {
+    margin-bottom: 36px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .gallery-item {
+    padding: 4px;
+  }
+}
