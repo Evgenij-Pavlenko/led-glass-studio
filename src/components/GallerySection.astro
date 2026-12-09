@@ -6,10 +6,11 @@ interface Photo {
 
 interface Props {
   title: string;
+  description?: string;
   photos: Photo[];
 }
 
-const { title, photos } = Astro.props;
+const { title, description, photos } = Astro.props;
 ---
 
 <section class="gallery-section">
@@ -22,4 +23,39 @@ const { title, photos } = Astro.props;
       </button>
     ))}
   </div>
+
+  {description && (
+    <details class="gallery-details">
+      <summary class="gallery-summary">
+        <span class="gallery-description-preview">{description}</span>
+
+        <span class="gallery-more">Mehr anzeigen</span>
+      </summary>
+
+      <div class="gallery-description-full">
+        {description
+          .split('\n')
+          .filter(Boolean)
+          .map((line) => {
+            const match = line.match(/^(Technik|Besonderheit):\s*(.*)$/);
+
+            return (
+              <p>
+                {match ? (
+                  <>
+                    <span class="detail-label">{match[1]}:</span> {match[2]}
+                  </>
+                ) : (
+                  line
+                )}
+              </p>
+            );
+          })}
+      </div>
+
+      <button class="gallery-less" type="button" onclick="this.closest('details').open = false">
+        Weniger anzeigen
+      </button>
+    </details>
+  )}
 </section>

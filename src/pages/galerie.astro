@@ -4,11 +4,18 @@ import Hero from '../components/Hero.astro';
 import BackToTop from '../components/BackToTop.astro';
 import GallerySection from '../components/GallerySection.astro';
 
+import { galleryDescriptions } from '../data/galleryDescriptions';
+
 import '../styles/global.css';
 import '../styles/Gallery.css';
 
 const projects = [
-  { title: 'Synagoge Berlin', folder: 'synagoge-berlin' },
+  {
+    title: 'Synagoge Berlin',
+    folder: 'synagoge-berlin',
+    description: galleryDescriptions['synagoge-berlin'],
+  },
+
   { title: 'FAYNA Berlin', folder: 'fayna-berlin' },
   { title: 'Potsdam / Germany', folder: 'potsdam-germany' },
   { title: 'MATRIX', folder: 'matrix' },
@@ -19,7 +26,7 @@ const projects = [
 ];
 
 const imageFiles = Object.keys(
-  import.meta.glob('/public/images/projects/**/*.{jpg,jpeg,png,webp, avif}'),
+  import.meta.glob('/public/images/projects/**/*.{jpg,jpeg,png,webp,avif}'),
 );
 
 const galleryProjects = projects.map((project) => {
@@ -60,7 +67,8 @@ const galleryProjects = projects.map((project) => {
 
       {galleryProjects.map((project) => (
         <GallerySection
-          title={`${project.title} — ${project.count} Fotos`}
+          title={`${project.title} — ${project.photos.length} Fotos`}
+          description={project.description}
           photos={project.photos}
         />
       ))}
