@@ -10,7 +10,7 @@
   padding: 48px 24px 60px;
 }
 
-/* ===== ЗАГОЛОВОК ===== */
+/* ===== ЗАГОЛОВОК СТОРІНКИ ===== */
 
 .gallery-heading {
   text-align: center;
@@ -47,6 +47,14 @@
   margin: 3rem auto;
 }
 
+.gallery-section h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #e5e5e5;
+  margin: 0 0 14px;
+  letter-spacing: 0.02em;
+}
+
 /* ===== СІТКА ФОТОГРАФІЙ ===== */
 
 .gallery-grid {
@@ -72,10 +80,11 @@
   object-fit: contain;
 }
 
-/* ===== ОПИС ПРОЄКТУ ===== */
+/* ===== КОНТЕЙНЕР ОПИСУ ===== */
 
 .gallery-details {
-  max-width: 800px;
+  width: 100%;
+  max-width: 1100px;
   margin-top: 16px;
   color: #bbb;
   font-size: 0.95rem;
@@ -110,18 +119,36 @@
 /* ===== РОЗГОРНУТИЙ ОПИС ===== */
 
 .gallery-description-full {
-  white-space: pre-line;
+  white-space: normal;
   line-height: 1.6;
   color: #bbb;
 }
 
-/* Прибираємо зайві порожні рядки */
-
-.gallery-description-full {
-  white-space: pre-line;
+.gallery-description-full p {
+  margin: 0 0 10px;
 }
 
-/* ===== КНОПКИ ===== */
+.gallery-description-full p:last-child {
+  margin-bottom: 0;
+}
+
+/* Заголовок опису */
+
+.gallery-description-title {
+  color: #e5e5e5;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 12px !important;
+}
+
+/* Technik / Besonderheit */
+
+.gallery-description-full .detail-label {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+/* ===== КНОПКИ ОПИСУ ===== */
 
 .gallery-more,
 .gallery-less {
@@ -135,6 +162,10 @@
   font-size: 0.9rem;
   cursor: pointer;
   transition: color 0.2s ease;
+}
+
+.gallery-less {
+  margin-top: 12px;
 }
 
 .gallery-more:hover,
@@ -152,12 +183,14 @@
 /* ===== СТАНИ DETAILS ===== */
 
 /* Згорнуто */
+
 .gallery-details:not([open]) .gallery-description-full,
 .gallery-details:not([open]) .gallery-less {
   display: none;
 }
 
 /* Розгорнуто */
+
 .gallery-details[open] .gallery-description-preview,
 .gallery-details[open] .gallery-more {
   display: none;
@@ -195,45 +228,13 @@
     padding: 4px;
   }
 
+  .gallery-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
   .gallery-details {
     font-size: 0.9rem;
     line-height: 1.5;
   }
-}
-
-/* ===== ФОРМАТУВАННЯ АБЗАЦІВ ===== */
-
-.gallery-description-full {
-  white-space: normal;
-  line-height: 1.6;
-}
-
-.gallery-description-full p {
-  margin: 0 0 10px;
-}
-
-.gallery-description-full p:last-child {
-  margin-bottom: 0;
-}
-
-/* Заголовок опису */
-
-.gallery-description-title {
-  color: #e5e5e5;
-  font-weight: 600;
-  font-size: 1rem;
-  margin-bottom: 12px !important;
-}
-
-/* Трохи більше повітря перед кнопкою */
-
-.gallery-less {
-  margin-top: 12px;
-}
-
-/* ===== TECHNIK / BESONDERHEIT ===== */
-
-.gallery-description-full .detail-label {
-  color: #22c55e;
-  font-weight: 600;
 }
